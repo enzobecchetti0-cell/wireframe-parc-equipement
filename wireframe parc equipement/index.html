@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TECHPARK - Gestion du parc d'équipements</title>
+
+    <!-- Fichier CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<!-- Bouton retour en haut -->
+
+<button
+    id="back-to-top"
+    class="back-to-top"
+    type="button"
+    aria-label="Retour en haut"
+    title="Retour en haut">
+
+    ↑
+
+</button>
+
+<body>
+
+    <div class="container">
+
+        <!-- =================================
+             MENU LATERAL
+        ================================== -->
+
+        <aside class="sidebar">
+
+            <h2>TECH<span>PARK</span></h2>
+
+            <nav>
+
+                <a href="#" class="active">
+                    📊 Tableau de bord
+                </a>
+
+                <a href="#equipements">
+                    🖥️ Équipements
+                </a>
+
+                <a href="#anomalies">
+                    ⚠️ Anomalies
+                </a>
+
+                <a href="#informations">
+                    ⚙️ Paramètres
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <p>Supervision du parc</p>
+
+                <small>Version 1.0</small>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================
+             CONTENU PRINCIPAL
+        ================================== -->
+
+        <main class="main-content">
+
+
+            <!-- EN-TETE -->
+
+            <header>
+
+                <div>
+
+                    <h1>Tableau de bord</h1>
+
+                    <p>
+                        Vue générale de votre parc informatique
+                    </p>
+
+                </div>
+
+                
+<div class="header-actions">
+
+    <button
+        type="button"
+        id="colorblind-toggle"
+        class="accessibility-button"
+        aria-pressed="false"
+        title="Activer le mode daltonien">
+
+        ◉ Mode daltonien
+
+    </button>
+
+    <div class="user">
+        👤 Administrateur
+    </div>
+
+</div>
+
+            </header>
+
+
+            <!-- =================================
+                 STATISTIQUES DU PARC
+            ================================== -->
+
+            <section class="statistics">
+
+                <!-- TOTAL -->
+
+                <div class="stat-card">
+
+                    <p>Total équipements</p>
+
+                    <h2 id="total">8</h2>
+
+                    <span>Parc informatique</span>
+
+                </div>
+
+
+                <!-- EN LIGNE -->
+
+                <div class="stat-card green">
+
+                    <p>En ligne</p>
+
+                    <h2 id="running">6</h2>
+
+                    <span>Équipements actifs</span>
+
+                </div>
+
+
+                <!-- HORS LIGNE -->
+
+                <div class="stat-card orange">
+
+                    <p>Hors ligne</p>
+
+                    <h2 id="stopped">2</h2>
+
+                    <span>Équipements inactifs</span>
+
+                </div>
+
+
+                <!-- ANOMALIES -->
+
+                <div class="stat-card red">
+
+                    <p>Anomalies</p>
+
+                    <h2 id="errors">1</h2>
+
+                    <span>Intervention nécessaire</span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 ALERTE ANOMALIES
+            ================================== -->
+
+            <section class="alert" id="anomalies">
+
+                <div>
+
+                    <strong id="anomaly-title">
+                        ⚠️ 1 anomalie détectée
+                    </strong>
+
+                    <p id="anomaly-message">
+                        GPU-01 présente une température élevée
+                        et une utilisation importante.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    onclick="filterAnomalies()">
+
+                    Voir les anomalies
+
+                </button>
+
+            </section>
+
+
+            <!-- =================================
+                 LISTE DES EQUIPEMENTS
+            ================================== -->
+
+            <section class="equipment-section" id="equipements">
+
+
+                <!-- TITRE -->
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Liste des équipements</h2>
+
+                        <p>
+                            Consultez et gérez vos équipements.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     RECHERCHE ET FILTRES
+                ================================== -->
+
+                <div class="filters">
+
+                    <!-- BARRE DE RECHERCHE -->
+
+                    <input
+                        type="text"
+                        id="search"
+                        placeholder="🔍 Rechercher un équipement..."
+                        aria-label="Rechercher un équipement"
+                    >
+
+
+                    <!-- FILTRE PAR ETAT -->
+
+                    <select id="filter" aria-label="Filtrer les équipements">
+
+                        <option value="all">
+                            Tous les équipements
+                        </option>
+
+                        <option value="online">
+                            En ligne
+                        </option>
+
+                        <option value="offline">
+                            Hors ligne
+                        </option>
+
+                        <option value="anomaly">
+                            En anomalie
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- =================================
+                     TABLEAU DES EQUIPEMENTS
+                ================================== -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <!-- COLONNES -->
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Équipement</th>
+
+                                <th>ID</th>
+
+                                <th>Type</th>
+
+                                <th>État</th>
+
+                                <th>Température</th>
+
+                                <th>Utilisation</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <!--
+                        Les équipements seront ajoutés
+                        automatiquement par JavaScript.
+                        -->
+
+                        <tbody id="equipment-list">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- MESSAGE SI AUCUN RESULTAT -->
+
+                <p id="no-results" hidden>
+
+                    Aucun équipement trouvé.
+
+                </p>
+
+
+            </section>
+
+
+            <!-- =================================
+                 PIED DE PAGE
+            ================================== -->
+
+            <footer id="informations">
+
+                En savoir plus 
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- =================================
+         FICHIER JAVASCRIPT
+    ================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
